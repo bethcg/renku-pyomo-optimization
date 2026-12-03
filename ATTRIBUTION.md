@@ -26,8 +26,8 @@ unit-commitment (MILP) extension in `examples/lp_milp_dcopf.py` is our own code.
 Validation of Emerging Power System Algorithms.
 
 - Source: <https://github.com/power-grid-lib/pglib-opf/releases/tag/v23.07>
-- Mirror used by this project: a public, read-only Polybox folder holding the
-  unmodified v23.07 files (see the README for the link).
+- Mirror used by this project: <https://polybox.ethz.ch/index.php/s/mqSx9cRSzBEjFjc>,
+  a public, read-only Polybox folder holding the unmodified v23.07 files.
 - DOI: PGLib-OPF has no DOI of its own; cite the report below and the version.
 - Licence: data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/);
   nine cases (`*_goc` 179/793/2312/3022/4020/4917 and `*_sdet` 588/2853/4661)

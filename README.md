@@ -24,7 +24,7 @@ RenkuLab project: <https://renkulab.io/p/elisabet.capon/pyomo-optimization-bench
    *Pyomo optimisation (JupyterLab)* launcher. The image is built from this
    repository's `environment.yml`, so Pyomo, HiGHS, Ipopt, SCIP and Egret are
    preinstalled.
-2. The data connector **PGLib-OPF v23.07** is mounted read-only at
+2. The data connector **PGLib-OPF v23.07** (`pglib-opf`) is mounted read-only at
    `data/pglib-opf` in the session working directory (`/home/renku/work`).
    This repository is cloned next to it, in `/home/renku/work/renku-pyomo-optimization`.
 3. Open a terminal in JupyterLab and run the examples below.
@@ -109,7 +109,7 @@ Renku data connector:
 
 - Dataset: PGLib-OPF v23.07, <https://github.com/power-grid-lib/pglib-opf/releases/tag/v23.07>
 - Mirror: unmodified copy in a public Polybox folder (WebDAV, read-only):
-  `POLYBOX_LINK`
+  <https://polybox.ethz.ch/index.php/s/mqSx9cRSzBEjFjc>
 - Licence: CC BY 4.0 (nine cases are public domain); see [ATTRIBUTION.md](ATTRIBUTION.md).
 
 The examples look for the data in this order: `$PGLIB_OPF_DIR`, then
