@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# Benchmark data comes from the Renku data connector; never commit it.
+data/
+*.m

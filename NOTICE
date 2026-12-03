@@ -1,0 +1,29 @@
+renku-pyomo-optimization
+Copyright 2026 The renku-pyomo-optimization contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It uses, without modification and without redistributing them, the third-party
+software and data listed below. Full attribution, licences and citations are
+in ATTRIBUTION.md.
+
+Software (installed into the session image from conda-forge / PyPI):
+  - Egret 0.6.2 (gridx-egret), commit ede56b8a8be333520ea04813d282a472f6342f45
+    Copyright 2019 National Technology & Engineering Solutions of Sandia, LLC
+    (NTESS). Revised BSD License (BSD-3-Clause).
+    https://github.com/grid-parity-exchange/Egret
+  - Coramin 0.1.1 (dependency of Egret). Revised BSD License.
+  - Pyomo 6.11.0. BSD-3-Clause.
+  - HiGHS 1.16.0 (highspy). MIT License.
+  - Ipopt 3.14.19. Eclipse Public License 1.0 (EPL-1.0).
+  - SCIP Optimization Suite 10.1.0 (with SoPlex). Apache-2.0; bundled
+    third-party components under LGPL-3.0-or-later, EPL-1.0, MIT, Zlib,
+    BSL-1.0 and HPND.
+
+Data (not included in this repository; mounted read-only via a Renku data
+connector):
+  - IEEE PES Power Grid Library - Optimal Power Flow (PGLib-OPF) v23.07.
+    https://github.com/power-grid-lib/pglib-opf
+    Data: Creative Commons Attribution 4.0 International (CC BY 4.0), except
+    nine "goc"/"sdet" cases that are provided in the public domain.
+    Copyright holders are named in each case file header.
