@@ -88,6 +88,26 @@ default optimality and feasibility tolerances. The DC-OPF
 values differ from PGLib's DC baseline by about 0.1 % because Egret's DC
 formulation is not identical to the one used for the baseline.
 
+## Run the whole benchmark as a Renku job
+
+`examples/run_benchmark.py` runs all combinations in one go, with no
+interactive session: DC-OPF LP and MILP (HiGHS, SCIP) on `case89_pegase` and
+`case1354_pegase`, AC-OPF NLP with Ipopt on `case5_pjm`, `case118_ieee` and
+`case1354_pegase`, and the global AC-OPF with SCIP on `case5_pjm`.
+
+In the Renku project, start the **Pyomo benchmark (job)** launcher. The job
+runs `python examples/run_benchmark.py` with the data connector mounted, prints
+one line per solve and a summary table to the job logs, and writes a CSV to
+`results/benchmark-<UTC timestamp>.csv` in the session working directory.
+It takes about 2–3 minutes on 1 CPU.
+
+Locally or in an interactive session:
+
+```bash
+python examples/run_benchmark.py            # full run
+python examples/run_benchmark.py --quick    # skip the slow global NLP solve
+```
+
 ## Switch solvers
 
 Pass any Pyomo solver name to `--solvers`:
