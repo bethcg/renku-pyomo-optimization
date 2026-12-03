@@ -20,6 +20,7 @@ import pyomo.environ as pyo
 # Egret's dependency Coramin emits many Pyomo deprecation warnings on import,
 # and Egret's MATPOWER parser warns about sections it does not use.
 logging.getLogger("pyomo").setLevel(logging.ERROR)
+logging.getLogger("egret.parsers.matpower_parser").setLevel(logging.ERROR)
 warnings.filterwarnings("ignore", message="Skipping unknown section")
 
 #: Mount path of the Renku data connector, relative to the session working dir.
@@ -73,6 +74,13 @@ def find_case(case: str) -> Path:
         if path.is_file():
             return path
     raise FileNotFoundError(f"{name} not found under {root}")
+
+
+def read_case(path: Path):
+    """Read a PGLib-OPF (MATPOWER) case file with Egret's parser."""
+    from egret.data.model_data import ModelData
+
+    return ModelData.read(str(path))
 
 
 @dataclass

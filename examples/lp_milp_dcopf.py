@@ -19,8 +19,7 @@ import argparse
 import time
 
 import pyomo.environ as pyo
-from common import HEADER, find_case, solve
-from egret.data.model_data import ModelData
+from common import HEADER, find_case, read_case, solve
 from egret.models.dcopf import create_btheta_dcopf_model
 
 
@@ -53,7 +52,7 @@ def main() -> None:
     print(f"Problem: {problem}\n")
     print(HEADER)
 
-    md = ModelData.read(str(path))
+    md = read_case(path)
     for solver in args.solvers:
         t0 = time.perf_counter()
         model, _ = create_btheta_dcopf_model(md)  # a fresh model for each solver

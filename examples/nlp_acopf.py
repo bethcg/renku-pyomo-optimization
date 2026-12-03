@@ -6,7 +6,8 @@ The AC-OPF (polar voltage formulation, built by Egret) is a non-convex NLP.
 
 * Ipopt finds a locally optimal solution quickly, even for large cases.
 * SCIP solves it to global optimality (spatial branch-and-bound); this is only
-  practical for small cases such as case5_pjm (seconds) or case14_ieee (minutes).
+  practical for small cases: case5_pjm takes about 1.5 minutes on 1 CPU in a
+  RenkuLab session, case14_ieee several minutes (raise --time-limit).
 
 Usage:
     python examples/nlp_acopf.py                          # case5_pjm, Ipopt + SCIP
@@ -18,8 +19,7 @@ from __future__ import annotations
 import argparse
 import time
 
-from common import HEADER, find_case, solve
-from egret.data.model_data import ModelData
+from common import HEADER, find_case, read_case, solve
 from egret.models.acopf import create_psv_acopf_model
 
 
@@ -37,7 +37,7 @@ def main() -> None:
     print("Problem: NLP (AC-OPF, polar formulation)\n")
     print(HEADER)
 
-    md = ModelData.read(str(path))
+    md = read_case(path)
     for solver in args.solvers:
         t0 = time.perf_counter()
         model, _ = create_psv_acopf_model(md)  # a fresh model for each solver

@@ -40,7 +40,7 @@ python examples/lp_milp_dcopf.py
 # MILP: the same with unit commitment
 python examples/lp_milp_dcopf.py --milp
 
-# NLP: AC-OPF on case5_pjm with Ipopt (local) and SCIP (global)
+# NLP: AC-OPF on case5_pjm with Ipopt (local) and SCIP (global, ~1.5 min)
 python examples/nlp_acopf.py
 
 # Larger cases
@@ -63,20 +63,28 @@ per solve, default 300) and `--tee` (show solver logs).
 
 ### Reference results
 
-Measured with the pinned environment (2026-12-03; times are machine-dependent):
+Default runs in a RenkuLab session (2026-12-03, resource class with 1 CPU and
+4 GB; objective in $/h, solve time in seconds):
 
 | Case | Problem | HiGHS | SCIP | Ipopt |
 |---|---|---|---|---|
-| case89_pegase | LP | 104,939.29 | 104,939.29 | – |
-| case89_pegase | MILP | 95,931.27 | 95,931.27 | – |
+| case89_pegase | LP | 104,939.29 · 0.03 s | 104,939.29 · 0.08 s | – |
+| case89_pegase | MILP | 95,931.27 · 0.05 s | 95,931.27 · 0.10 s | – |
+| case5_pjm | NLP | – | 17,551.53 · 97 s (global) | 17,551.89 · 0.8 s (local) |
+
+Further results with the same environment on a laptop (objectives only; times
+are machine-dependent):
+
+| Case | Problem | HiGHS | SCIP | Ipopt |
+|---|---|---|---|---|
 | case118_ieee | LP | 93,132.68 | 93,132.68 | – |
-| case5_pjm | NLP | – | 17,551.61 (global, ~14 s) | 17,551.89 (local) |
-| case14_ieee | NLP | – | 2,178.03 (global, ~110 s) | 2,178.08 (local) |
+| case14_ieee | NLP | – | 2,178.03 (global, ~2 min) | 2,178.08 (local) |
 | case118_ieee | NLP | – | – | 97,213.61 (local) |
 
 The Ipopt values match the AC-OPF reference values published in PGLib-OPF's
 `BASELINE.md`. SCIP's global optimum can be slightly lower than Ipopt's local
-one, within SCIP's default optimality and feasibility tolerances. The DC-OPF
+one, and varies in the second decimal between runs and machines, within SCIP's
+default optimality and feasibility tolerances. The DC-OPF
 values differ from PGLib's DC baseline by about 0.1 % because Egret's DC
 formulation is not identical to the one used for the baseline.
 
