@@ -1,0 +1,111 @@
+cff-version: 1.2.0
+message: >-
+  If you use this project, please cite it as below, together with the
+  PGLib-OPF benchmark, Egret, Pyomo and the solvers you used (see references).
+title: "renku-pyomo-optimization: Pyomo LP/MILP/NLP examples on the PGLib-OPF benchmark in RenkuLab"
+type: software
+authors:
+  - given-names: Elisabet
+    family-names: Capon
+    affiliation: Swiss Data Science Center (SDSC)
+license: Apache-2.0
+repository-code: "https://github.com/bethcg/renku-pyomo-optimization"
+url: "https://renkulab.io/p/elisabet.capon/pyomo-optimization-benchmark"
+date-released: "2026-12-03"
+version: "0.1.0"
+keywords:
+  - optimization
+  - pyomo
+  - linear-programming
+  - mixed-integer-programming
+  - nonlinear-programming
+  - optimal-power-flow
+  - benchmark
+  - renku
+references:
+  - type: report
+    title: "The Power Grid Library for Benchmarking AC Optimal Power Flow Algorithms"
+    authors:
+      - {family-names: Babaeinejadsarookolaee, given-names: Sogol}
+      - {family-names: Birchfield, given-names: Adam}
+      - {family-names: Christie, given-names: Richard D.}
+      - {family-names: Coffrin, given-names: Carleton}
+      - {family-names: DeMarco, given-names: Christopher}
+      - {family-names: Diao, given-names: Ruisheng}
+      - {family-names: Ferris, given-names: Michael}
+      - {family-names: Fliscounakis, given-names: Stephane}
+      - {family-names: Greene, given-names: Scott}
+      - {family-names: Huang, given-names: Renke}
+      - {family-names: Josz, given-names: Cedric}
+      - {family-names: Korab, given-names: Roman}
+      - {family-names: Lesieutre, given-names: Bernard}
+      - {family-names: Maeght, given-names: Jean}
+      - {family-names: Mak, given-names: Terrence W. K.}
+      - {family-names: Molzahn, given-names: Daniel K.}
+      - {family-names: Overbye, given-names: Thomas J.}
+      - {family-names: Panciatici, given-names: Patrick}
+      - {family-names: Park, given-names: Byungkwon}
+      - {family-names: Snodgrass, given-names: Jonathan}
+      - {family-names: Tbaileh, given-names: Ahmad}
+      - {family-names: Van Hentenryck, given-names: Pascal}
+      - {family-names: Zimmerman, given-names: Ray}
+    year: 2019
+    identifiers:
+      - {type: other, value: "arXiv:1908.02788"}
+    notes: "Dataset: PGLib-OPF v23.07, https://github.com/power-grid-lib/pglib-opf, CC BY 4.0"
+  - type: software
+    title: "EGRET: Electrical Grid Research and Engineering Tools"
+    authors:
+      - {name: "National Technology & Engineering Solutions of Sandia, LLC"}
+    version: "0.6.2"
+    commit: "ede56b8a8be333520ea04813d282a472f6342f45"
+    repository-code: "https://github.com/grid-parity-exchange/Egret"
+    license: BSD-3-Clause
+  - type: book
+    title: "Pyomo — Optimization Modeling in Python"
+    edition: "3rd"
+    authors:
+      - {family-names: Bynum, given-names: Michael L.}
+      - {family-names: Hackebeil, given-names: Gabriel A.}
+      - {family-names: Hart, given-names: William E.}
+      - {family-names: Laird, given-names: Carl D.}
+      - {family-names: Nicholson, given-names: Bethany L.}
+      - {family-names: Siirola, given-names: John D.}
+      - {family-names: Watson, given-names: Jean-Paul}
+      - {family-names: Woodruff, given-names: David L.}
+    publisher: {name: Springer}
+    year: 2021
+    doi: "10.1007/978-3-030-68928-5"
+  - type: article
+    title: "Parallelizing the dual revised simplex method"
+    authors:
+      - {family-names: Huangfu, given-names: Qi}
+      - {family-names: Hall, given-names: J. A. Julian}
+    journal: "Mathematical Programming Computation"
+    volume: 10
+    start: 119
+    end: 142
+    year: 2018
+    doi: "10.1007/s12532-017-0130-5"
+    notes: "HiGHS"
+  - type: article
+    title: "On the implementation of an interior-point filter line-search algorithm for large-scale nonlinear programming"
+    authors:
+      - {family-names: Wächter, given-names: Andreas}
+      - {family-names: Biegler, given-names: Lorenz T.}
+    journal: "Mathematical Programming"
+    volume: 106
+    issue: 1
+    start: 25
+    end: 57
+    year: 2006
+    doi: "10.1007/s10107-004-0559-y"
+    notes: "Ipopt"
+  - type: software
+    title: "SCIP Optimization Suite"
+    authors:
+      - {name: "The SCIP Optimization Suite developers"}
+    version: "10.1.0"
+    url: "https://www.scipopt.org"
+    license: Apache-2.0
+    notes: "Please cite the SCIP Optimization Suite report for this version, see https://www.scipopt.org/index.php#cite"
