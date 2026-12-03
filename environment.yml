@@ -1,0 +1,27 @@
+# Conda environment for the Renku session (conda-forge only, no defaults channel).
+name: pyomo-optimization
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  # Modelling layer
+  - pyomo=6.11.0
+  # Open-source solvers
+  - highspy=1.16.0     # HiGHS: LP / MILP (MIT)
+  - ipopt=3.14.19      # Ipopt: NLP (EPL-1.0); matches the SCIP 10.1.0 build
+  - scip=10.1.0        # SCIP: LP / MILP / (MI)NLP (Apache-2.0)
+  # Dependencies of Egret (installed from conda-forge rather than PyPI)
+  - numpy
+  - scipy
+  - pandas
+  - networkx
+  - matplotlib
+  - seaborn
+  - pytest
+  - ipykernel
+  - pip
+  - pip:
+      # Egret is not packaged on conda-forge; pinned to the 0.6.2 release
+      # (commit ede56b8a8be333520ea04813d282a472f6342f45).
+      - gridx-egret==0.6.2
